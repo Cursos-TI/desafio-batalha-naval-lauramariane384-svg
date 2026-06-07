@@ -39,6 +39,31 @@ int main () {
         tabuleiro[linhaV + i][colunaV] = navioVertical[i]; // Marcando a posição do navio vertical com 1
     }
 
+
+    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
+    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
+    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
+    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
+    int navioDiagonal1[3] = {3, 3, 3}; // Array para representar um navio diagonal de tamanho 3
+    int navioDiagonal2[3] = {3, 3, 3};
+
+    // Coordenadas para o navio diagonal 1
+    int linhaD1 = 0; // Linha para o navio diagonal 1
+    int colunaD1 = 6; // Coluna para o navio diagonal 1
+    // Coordenadas para o navio diagonal 2
+    int linhaD2 = 7; // Linha para o navio diagonal 2
+    int colunaD2 = 7; // Coluna para o navio diagonal 2
+
+    // Colocando o navio diagonal 1 no tabuleiro
+    for (i = 0; i < 3; i++) {
+        tabuleiro[linhaD1 + i][colunaD1 + i] = navioDiagonal1[i]; // Marcando a posição do navio diagonal 1 com 1
+    }
+
+    // Colocando o navio diagonal 2 no tabuleiro
+    for (i = 0; i < 3; i++) {
+        tabuleiro[linhaD2 + i][colunaD2 + i] = navioDiagonal2[i]; // Marcando a posição do navio diagonal 2 com 1
+    }
+
     // Imprimindo o tabuleiro
     printf("Tabuleiro de Batalha Naval:\n");
     for (i = 0; i < 10; i++) {
@@ -48,10 +73,6 @@ int main () {
         printf("\n");
     }
 
-    // Nível Aventureiro - Expansão do Tabuleiro e Posicionamento Diagonal
-    // Sugestão: Expanda o tabuleiro para uma matriz 10x10.
-    // Sugestão: Posicione quatro navios no tabuleiro, incluindo dois na diagonal.
-    // Sugestão: Exiba o tabuleiro completo no console, mostrando 0 para posições vazias e 3 para posições ocupadas.
 
     // Nível Mestre - Habilidades Especiais com Matrizes
     // Sugestão: Crie matrizes para representar habilidades especiais como cone, cruz, e octaedro.
