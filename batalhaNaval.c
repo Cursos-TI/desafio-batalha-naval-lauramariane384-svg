@@ -95,5 +95,127 @@ int main () {
     // 1 1 1 1 1
     // 0 0 1 0 0
 
+    int cone [5][5];
+    int cruz [5][5];
+    int octaedro [5][5];
+
+    int tamanhoHabilidade = 5; // Tamanho da área afetada pela habilidade
+    int centro = tamanhoHabilidade / 2; // Centro da habilidade
+
+    //Criando matriz do Cone
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            if (j >= centro - i && j <= centro + i) {
+                cone[i][j] = 1; // Marcando a área afetada pelo cone
+            } else {
+                cone[i][j] = 0; // Marcando a área não afetada
+            }
+        }
+    }
+
+    //Criando matriz da Cruz
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            if (i == centro || j == centro) {
+                cruz[i][j] = 1; // Marcando a área afetada pela cruz
+            } else {
+                cruz[i][j] = 0; // Marcando a área não afetada
+            }
+        }
+    }
+
+    //Criando matriz do Octaedro
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            int distanciaLinha = i - centro;
+            int distanciaColuna = j - centro;
+
+            if (distanciaLinha < 0) {
+                distanciaLinha = -distanciaLinha;
+            }
+            if (distanciaColuna < 0) {
+                distanciaColuna = -distanciaColuna;
+            }
+            if (distanciaLinha + distanciaColuna <= centro) {
+                octaedro[i][j] = 1;
+            } else {
+                octaedro[i][j] = 0;
+            }
+        }
+    }
+
+    //Coordenadas de origem das habilidades no tabuleiro
+    int linhaCone = 1;
+    int colunaCone = 2;
+
+    int linhaCruz = 5;
+    int colunaCruz = 6;
+
+    int linhaOctaedro = 7;
+    int colunaOctaedro = 2;
+
+    // Aplicando o cone no tabuleiro
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            int linhaTabuleiro = linhaCone + i;
+            int colunaTabuleiro = colunaCone + j - centro;
+
+            if(
+                linhaTabuleiro >= 0 && linhaTabuleiro < 10 &&
+                colunaTabuleiro >= 0 && colunaTabuleiro < 10 &&
+                cone[i][j] == 1
+            ) {
+                if (tabuleiro[linhaTabuleiro][colunaTabuleiro] == 0) {
+                    tabuleiro[linhaTabuleiro][colunaTabuleiro] = 5; // Marcando a área atingida pelo cone com 5
+                }
+            }
+        }
+    }
+
+    // Aplicando a cruz no tabuleiro
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            int linhaTabuleiro = linhaCruz + i - centro;
+            int colunaTabuleiro = colunaCruz + j - centro;
+
+            if(
+                linhaTabuleiro >= 0 && linhaTabuleiro < 10 &&
+                colunaTabuleiro >= 0 && colunaTabuleiro < 10 &&
+                cruz[i][j] == 1
+            ) {
+                if (tabuleiro[linhaTabuleiro][colunaTabuleiro] == 0) {
+                    tabuleiro[linhaTabuleiro][colunaTabuleiro] = 5; // Marcando a área atingida pela cruz com 5
+                }
+            }
+        }
+    }
+
+    // Aplicando o octaedro no tabuleiro
+    for (i = 0; i < tamanhoHabilidade; i++) {
+        for (j = 0; j < tamanhoHabilidade; j++) {
+            int linhaTabuleiro = linhaOctaedro + i - centro;
+            int colunaTabuleiro = colunaOctaedro + j - centro;
+
+            if(
+                linhaTabuleiro >= 0 && linhaTabuleiro < 10 &&
+                colunaTabuleiro >= 0 && colunaTabuleiro < 10 &&
+                octaedro[i][j] == 1
+            ) {
+                if (tabuleiro[linhaTabuleiro][colunaTabuleiro] == 0) {
+                    tabuleiro[linhaTabuleiro][colunaTabuleiro] = 5; // Marcando a área atingida pelo octaedro com 5
+                }
+            }
+        }
+    }
+
+    // Imprimindo o tabuleiro com as habilidades aplicadas
+    printf("\nTabuleiro com Habilidades Especiais:\n");
+    for (i = 0; i < 10; i++) {
+        for (j = 0; j < 10; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+
     return 0;
 }
